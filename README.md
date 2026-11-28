@@ -1,6 +1,6 @@
 # Design and Evaluation of a Privacy-Aware RAG Prototype with Kenyan Identifier Masking and Role-Based Document Retrieval
 
-DAI034 Capstone. Drina Musili: 250636DAI.
+DAI034 Capstone. Drina Musili.
 
 
 ## What this repo does
