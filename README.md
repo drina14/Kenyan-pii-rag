@@ -142,7 +142,7 @@ Corpus masking check: 114 labelled identifiers; no ID or phone number remained v
 - **Label variants are not in the keyword list.** `Identification no.` and `I.D.` were missed on the final notes. Spaced IDs with no label are also missed.
 - **Names depend on spaCy.** It misses some names (all-caps and rare ones), leaves partial names visible, and tags label words such as `Nat` and `Email` as people.
 - **A decoy just after an ID can be masked as an ID**, because the ID word is still inside the window. This showed up in a billing summary where an invoice number was tokenised as an ID.
-- **6 phone false positives on the held-out set.** Cause not investigated, still under investigation and will be discussed in detail in Chapter 3.
+- **6 phone false positives on the held-out set.** Cause not yet investigated; to be discussed in Chapter Three.
 - **Retrieval is TF-IDF with top 3.** A fixed cut-off can hide items (Q18).
 - **Generated data and small handwritten sets.** The synthetic results show how the rules behave on templates. The handwritten sets are small (10 to 11 IDs each).
 - **Pseudonyms are linkable.** Records stay joinable, and two people sharing a first name or surname share a token.
