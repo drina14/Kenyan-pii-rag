@@ -51,7 +51,8 @@ for n, line in enumerate(open(PATH, encoding="utf-8"), 1):
             stats[p.entity_type]["false positive"] += 1
             problems.append(f"  note {n}: FALSE POSITIVE '{text[p.start:p.end]}' as {p.entity_type}")
 
-out = [f"{PATH}: {notes} lines | threshold 0.4 | Kenyan recognisers on",
+label = "default Presidio" if "--default" in sys.argv else "Kenyan recognisers on"
+out = [f"{PATH}: {notes} lines | threshold 0.4 | {label}",
        "Exact = same span. Covered = whole identifier inside a larger detection (e.g. title or 's included).",
        f"{'Entity':16}{'Gold':>6}{'Exact':>7}{'Covered':>9}{'Partial':>9}{'Wrong':>7}{'Missed':>8}{'FalsePos':>10}"]
 for label in LABEL.values():
