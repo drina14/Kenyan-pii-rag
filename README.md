@@ -162,6 +162,8 @@ Corpus masking check: 114 labelled identifiers; no ID or phone number remained v
 - No real clinical text, and no handwritten set larger than about a dozen notes
 - Retrieval and answer quality are measured on one corpus and one run
 - Query masking is implemented as pseudonymisation of questions and compared in retrieval, but not evaluated beyond that
+- Regular expression baseline: not started
+- Streamlit interface: not started (the prototype currently runs from scripts)
 
 **Problems met and what I did**
 - Python 3.13 could not build PyYAML. I switched to Python 3.12.
