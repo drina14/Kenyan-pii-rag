@@ -7,7 +7,7 @@ DAI034 Capstone. Drina Musili.
 
 A prototype for synthetic clinic documents. It does four things in order:
 
-1. **Detects** names, Kenyan national ID numbers and Kenyan phone numbers using Microsoft Presidio plus custom Kenyan recognisers.
+1. **Detects** names, Kenyan national ID numbers and Kenyan phone numbers using Presidio plus custom Kenyan recognisers.
 2. **Masks or pseudonymises** the detected identifiers in documents and in user questions.
 3. **Retrieves** documents with a role filter (receptionist, clinician, data protection officer) applied *before* any search.
 4. **Answers** staff questions with an LLM that sees only pseudonymised, role-permitted text.
