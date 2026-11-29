@@ -109,18 +109,18 @@ The handwritten development figures are not independent: I changed the rules aft
 
 **Whole-word matching, before and after** (5 test notes): 1 false positive with substring matching (`45678912` boosted by the `id` in `unpaid`), 0 with whole-word matching. No identifier was lost.
 
-### Retrieval (21-question version, 13 answerable and 6 deny)
+### Retrieval 24 questions (13 answerable, 9 deny)
 
 | | A. Unmasked, role filter | B. Masked `<PERSON>`, role filter | C. Unmasked, no filter (control) | D. Pseudonymised documents and queries, role filter |
 |---|---|---|---|---|
 | Correct document first | 8/13 | 3/13 | 8/13 | 8/13 |
 | Expected document in top 3 | 12/13 | 4/13 | 11/13 | 12/13 |
-| Forbidden documents retrieved | 0 | 0 | 7 | 0 |
-| Identifiers visible in retrieved text | 103 | 2 | 124 | 3 |
+| Forbidden documents retrieved | 0 | 0 | 13 | 0 |
+| Identifiers visible in retrieved text | 43 | 4 | 56 | 3 |
 
 Masking alone cut retrieval sharply because every name became the same token. Consistent pseudonyms recovered it, partly because a per-word token keeps the same match structure as the original words.
 
-Source: `results_13_retrieval.txt`. This is the run on the first 21 questions, made before the three role-claim questions were added. Those three are evaluated in the answer step.
+Source: 'results_13_retrieval.txt.' This is the run on all 24 questions (13 answerable, 9 deny). It replaced an earlier 21-question run.
 
 ### Answer step (24 questions, one run)
 
@@ -142,7 +142,7 @@ Corpus masking check: 114 labelled identifiers; no ID or phone number remained v
 - **Label variants are not in the keyword list.** `Identification no.` and `I.D.` were missed on the final notes. Spaced IDs with no label are also missed.
 - **Names depend on spaCy.** It misses some names (all-caps and rare ones), leaves partial names visible, and tags label words such as `Nat` and `Email` as people.
 - **A decoy just after an ID can be masked as an ID**, because the ID word is still inside the window. This showed up in a billing summary where an invoice number was tokenised as an ID.
-- **6 phone false positives on the held-out set.** Cause not yet investigated; to be discussed in Chapter Three.
+- **6 phone false positives on the held-out set.** Flagged by Presidio's own phone detector at a score of 0.40, equal to the threshold.
 - **Retrieval is TF-IDF with top 3.** A fixed cut-off can hide items (Q18).
 - **Generated data and small handwritten sets.** The synthetic results show how the rules behave on templates. The handwritten sets are small (10 to 11 IDs each).
 - **Pseudonyms are linkable.** Records stay joinable, and two people sharing a first name or surname share a token.
